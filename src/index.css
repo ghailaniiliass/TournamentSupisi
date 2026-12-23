@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-night: #080b12;
+  --color-deep: #0e131d;
+  --color-lime: #b6ff00;
+  --color-mist: #a9b3c4;
+  --color-danger: #ff7a70;
+  --color-g1: #b6ff00;
+  --color-g2: #4fd8ff;
+  --color-g3: #ffb84d;
+  --font-sans: 'Barlow', system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+}
+
+@layer base {
+  html { background: var(--color-night); color: #fff; color-scheme: dark; scroll-behavior: smooth; }
+  body { min-height: 100dvh; font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; line-height: 0.95; text-wrap: balance; }
+  button:not(:disabled), select, label:has(input[type='radio']) { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-lime); outline-offset: 3px; }
+  ::selection { background: var(--color-lime); color: var(--color-night); }
+}
+
+@layer components {
+  .shell { width: min(100% - 2.5rem, 78rem); margin-inline: auto; }
+  .glass {
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.075), rgb(255 255 255 / 0.03));
+    border: 1px solid rgb(255 255 255 / 0.11);
+    border-radius: 14px;
+    backdrop-filter: blur(16px);
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    min-height: 2.9rem; padding: 0.5rem 1.15rem; border-radius: 9px;
+    font-weight: 600; line-height: 1.15; text-align: center; transition: background 0.18s, border-color 0.18s, transform 0.18s;
+  }
+  .btn:active:not(:disabled) { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-lime { background: var(--color-lime); color: var(--color-night); }
+  .btn-lime:hover:not(:disabled) { background: #cbff4a; }
+  .btn-ghost { border: 1px solid rgb(255 255 255 / 0.2); background: rgb(255 255 255 / 0.05); }
+  .btn-ghost:hover:not(:disabled) { border-color: rgb(255 255 255 / 0.45); background: rgb(255 255 255 / 0.1); }
+  .btn-danger { background: var(--color-danger); color: var(--color-night); }
+  .btn-big { min-height: 4rem; padding: 0.8rem 1.9rem; font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; text-transform: uppercase; }
+  .field {
+    width: 100%; min-height: 3.1rem; padding: 0.6rem 0.95rem; border-radius: 9px;
+    background: rgb(4 7 12 / 0.7); border: 1px solid rgb(255 255 255 / 0.24); transition: border-color 0.18s;
+  }
+  .field::placeholder { color: #8390a5; }
+  .field:hover { border-color: rgb(255 255 255 / 0.45); }
+  .field:focus { border-color: var(--color-lime); outline: 1px solid var(--color-lime); }
+  .field[aria-invalid='true'] { border-color: var(--color-danger); }
+}
+
+/* Button light sweep on the main call to action */
+.sweep { position: relative; overflow: hidden; }
+.sweep::after {
+  content: ''; position: absolute; inset: 0; transform: translateX(-120%) skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.65), transparent);
+  animation: sweep 4.5s ease-in-out infinite;
+}
+@keyframes sweep { 0%, 65% { transform: translateX(-120%) skewX(-20deg); } 100% { transform: translateX(120%) skewX(-20deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+.print-only { display: none; }
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #fff !important; color: #080b12 !important; color-scheme: light; }
+  .no-print { display: none !important; }
+  .print-only { display: block; }
+  .team-card { break-inside: avoid; background: #fff !important; border: 1px solid #b8bfcc !important; box-shadow: none !important; color: #080b12 !important; opacity: 1 !important; transform: none !important; print-color-adjust: exact; }
+  .team-card * { color: #080b12 !important; opacity: 1 !important; transform: none !important; }
+  .team-grid { grid-template-columns: 1fr 1fr !important; gap: 6mm !important; }
+}
